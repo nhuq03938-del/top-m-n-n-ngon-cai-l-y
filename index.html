@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Món ngon Cai Lậy</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #fff8ec; text-align: center; padding: 20px; }
+        h1, h2 { color: green; }
+        .trang { display: none; }
+        .trang:target { display: block; }
+        .chon-anh { margin: 20px auto; padding: 14px; max-width: 700px; background: #fff; border-radius: 10px; }
+        .chon-anh label { display: inline-block; margin: 8px; }
+        img { max-width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+    <h1>TOP MÓN NGON CAI LẬY</h1>
+
+    <section class="chon-anh">
+        <h2>Chọn 4 ảnh thực tế</h2>
+        <p>Chọn ảnh theo đúng thứ tự món bên dưới. Ảnh sẽ hiển thị ngay trên trang.</p>
+        <label>1. Hủ tiếu <input type="file" accept="image/*" data-image="anh-hu-tieu"></label>
+        <label>2. Mì cay <input type="file" accept="image/*" data-image="anh-mi-cay"></label>
+        <label>3. Bún bò <input type="file" accept="image/*" data-image="anh-bun-bo"></label>
+        <label>4. Bánh tráng <input type="file" accept="image/*" data-image="anh-banh-trang"></label>
+    </section>
+
+    <p>
+        <a href="#mon1">Hủ tiếu anh Khoa</a> |
+        <a href="#mon2">Mì cay Seoul</a> |
+        <a href="#mon3">Bún bò 105</a> |
+        <a href="#mon4">Bò nướng lá lốt Hoàng Béo</a> |
+    </p>
+
+    <div id="mon1" class="trang">
+        <h2>Hủ tiếu</h2>
+        <img id="anh-hu-tieu" src="hu-tieu.svg" alt="Tô hủ tiếu" width="400">
+        <p>-Giá rẻ học sinh,sinh viên
+          -Ngon nước lèo đẩm vị
+          _Nước chấm ngon pha giữa tương ớt vào và một ít tương xay thêm chút sa tế
+          -Ăn khi còn nóng bỏ chút tắc và thêm gia vị chén nước chấm vào
+          _Có trà đá free uống thả ga.</p>
+    </div>
+
+    <div id="mon2" class="trang">
+        <h2>Mì cay</h2>
+        <img id="anh-mi-cay" src="mi-cay.svg" alt="Tô mì cay" width="400">
+        <p>-Giá cả ổn áp
+          -Mì cay sườn sụn kim chi,chua ngọt ngon
+          _phục vụ ổn
+          -Sẽ ăn ngon hơn khi đi cùng bạn bè.</p>
+    </div>
+
+    <div id="mon3" class="trang">
+        <h2>Bún bò</h2>
+        <img id="anh-bun-bo" src="bun-bo.svg" alt="Tô bún bò" width="400">
+        <p>-Giá cả ổn định
+          -sạch sẽ
+          -Nước lèo ngon có rau đi kèm rất ngon
+            -Đặc biệt là phần nước chấm sa tế rất ngon và thơm
+            - Quán có con mèo dễ thương.</p>
+    </div>
+
+    <div id="mon4" class="trang">
+        <h2>Bò nướng lá lốt</h2>
+        <img src="bo-nuong-la-lot.svg" alt="Minh họa bò nướng lá lốt" width="400">
+        <p>Thơm ngon, nước chấm ngon, bò ngon, rau ăn kèm ngon, view đồng diều siêu đẹp.</p>
+    </div>
+
+    <script>
+        document.querySelectorAll('input[type="file"][data-image]').forEach(function (input) {
+            input.addEventListener('change', function () {
+                const file = input.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    document.getElementById(input.dataset.image).src = URL.createObjectURL(file);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
